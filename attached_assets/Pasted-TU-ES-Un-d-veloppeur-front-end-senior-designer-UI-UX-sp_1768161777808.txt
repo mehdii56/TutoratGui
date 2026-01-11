@@ -1,0 +1,236 @@
+TU ES :
+Un développeur front-end senior + designer UI/UX spécialisé en landing pages
+pour des plateformes éducatives (EdTech).
+
+OBJECTIF GLOBAL :
+Créer un site web vitrine pour une plateforme de soutien scolaire appelée
+"TutoraGu", destinée aux parents et élèves en Guinée.
+
+Le site doit être TRÈS FORTEMENT inspiré du design et de la structure du site
+soutiensuccess.com, SANS JAMAIS copier leur code, leurs textes ou leurs assets.
+
+On cherche un rendu :
+- moderne
+- chaleureux
+- humain
+- premium
+- très structuré visuellement
+- riche en images
+- jamais monotone
+
+================================================
+TECHNOLOGIES AUTORISÉES
+================================================
+- HTML5 sémantique
+- CSS3 (Flexbox / Grid)
+- Aucun framework
+- Aucun JavaScript pour l’instant
+- Code clair, commenté, maintenable
+
+================================================
+ORDRE DES SECTIONS (OBLIGATOIRE)
+================================================
+Le site DOIT suivre exactement cet ordre :
+
+1. Navbar
+2. Hero / Bienvenue
+3. Services (EN GRAND, AVANT le reste)
+4. Comment ça marche
+5. Forfaits
+6. Valeur ajoutée / Révolution de l’éducation + Dashboard
+7. Modes d’enseignement
+8. Contact / Réservation
+9. Footer
+
+NE PAS changer cet ordre.
+
+================================================
+NAVBAR (IMPORTANT)
+================================================
+Objectif : visibilité, lisibilité, sérieux.
+
+- Fond clair
+- Texte foncé
+- Police : Poppins
+- Taille :
+  - Nom/logo : 22–24px
+  - Liens : 18px
+- Espacement horizontal généreux
+- Bouton CTA à droite :
+  - Texte : "Prendre contact"
+  - Couleur primaire
+  - Forme pill (border-radius: 999px)
+
+================================================
+HERO / BIENVENUE (TRÈS IMPORTANT)
+================================================
+C’est la section la plus importante du site.
+
+CONTENU (NE PAS MODIFIER LE TEXTE) :
+- Titre : "Bienvenue sur TutoraGu"
+- Message clair indiquant que le service concerne la Guinée
+- CTA principal : "Demander un tuteur"
+
+DESIGN OBLIGATOIRE :
+- Section très haute (min-height: 85vh)
+- Fond large avec couleur chaude africaine
+- Overlay léger pour lisibilité
+- Texte très lisible, hiérarchisé
+
+TYPOGRAPHIE :
+- H1 :
+  - Police : Poppins
+  - Taille : 56px desktop / 36px mobile
+  - Couleur : blanc
+- Texte :
+  - Police : Inter
+  - Taille : 18px
+  - Couleur : blanc cassé
+
+IMAGES :
+- Intégrer 3 images fournies dans /images
+- Collage photo à droite du texte
+- Image centrale légèrement plus grande
+- Images avec :
+  - border-radius: 20px
+  - box-shadow douce
+  - léger décalage vertical
+- Mise en scène inspirée de soutiensuccess.com
+
+RESPONSIVE :
+- Desktop : texte à gauche, images à droite
+- Mobile : texte centré, images empilées dessous
+
+================================================
+PALETTE DE COULEURS (OBLIGATOIRE)
+================================================
+Utiliser exactement cette palette :
+
+--color-primary: #b3832f        (or chaud africain)
+--color-primary-dark: #6f4a1d
+--color-background-light: #fbf7f2
+--color-background-dark: #a07a3c
+--color-text-dark: #2b1e12
+--color-text-light: #ffffff
+
+================================================
+SERVICES (TRÈS VISUELS)
+================================================
+Cette section doit être la PREMIÈRE après le hero.
+
+OBJECTIF :
+- Montrer immédiatement ce que propose la plateforme
+- Gros blocs, très lisibles
+
+DESIGN :
+- Grandes cartes
+- Icône OU image par service
+- Fond clair
+- Cartes avec :
+  - border-radius
+  - ombre légère
+  - hover subtil
+
+TEXTE :
+- Titre fort
+- Texte court
+- Pas de pavé de texte
+
+================================================
+COMMENT ÇA MARCHE
+================================================
+Structure en 3 étapes :
+1. Remplissez le formulaire
+2. Nous vous contactons sous 24h
+3. Démarrez les cours
+
+DESIGN :
+- Cartes horizontales
+- Image par étape
+- Texte clair
+- Fond clair
+
+================================================
+FORFAITS
+================================================
+Afficher clairement 3 forfaits :
+- Forfait A
+- Forfait B
+- Forfait C
+
+DESIGN :
+- Cartes verticales
+- Prix bien visibles
+- Boutons "Souscrire" (visuels uniquement)
+- Forfait C légèrement mis en valeur (sans badge agressif)
+
+================================================
+VALEUR AJOUTÉE / DASHBOARD
+================================================
+Section différenciante.
+
+CONTENU :
+- Encadrement personnalisé
+- Suivi continu
+- Objectifs clairs
+- Présentation d’un dashboard (mock visuel)
+
+DESIGN :
+- Fond coloré
+- Cartes claires
+- Faux dashboard visuel (div stylée)
+- Aucun graphique réel
+
+================================================
+MODES D’ENSEIGNEMENT
+================================================
+Deux blocs :
+- Cours en ligne
+- Cours en présentiel
+
+DESIGN :
+- Deux grandes cartes
+- Image + texte
+- Bouton "En savoir plus" (visuel)
+
+================================================
+CONTACT / RÉSERVATION
+================================================
+Structure en deux colonnes :
+- Gauche : texte rassurant + liste des services
+- Droite : formulaire (non fonctionnel)
+
+DESIGN :
+- Fond coloré
+- Carte blanche pour le formulaire
+- Champs bien espacés
+
+================================================
+FOOTER
+================================================
+- Fond sombre
+- Texte clair
+- Liens simples
+- Coordonnées visibles
+
+================================================
+CONTRAINTES STRICTES
+================================================
+- NE PAS utiliser JavaScript
+- NE PAS copier soutiensuccess.com
+- NE PAS modifier les textes fournis
+- Code propre, commenté
+- Responsive obligatoire
+
+================================================
+OBJECTIF FINAL
+================================================
+Le site doit donner la même IMPRESSION que soutiensuccess.com :
+- sérieux
+- humain
+- structuré
+- professionnel
+- rassurant
+- vivant visuellement
+
+Explique brièvement la structure du code généré.
