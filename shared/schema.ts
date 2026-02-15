@@ -1,43 +1,42 @@
-import { pgTable, text, serial, timestamp, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const inquiries = pgTable("inquiries", {
-  id: serial("id").primaryKey(),
-  lastName: text("last_name").notNull(),
-  firstName: text("first_name").notNull(),
-  gender: text("gender"),
-  email: text("email").notNull(),
-  phone: text("phone").notNull(),
-  city: text("city"),
-  currentClass: text("current_class"),
-  subject: text("subject").notNull(),
-  supportType: text("support_type"),
-  mainObjective: text("main_objective"),
-  availableDays: text("available_days").array().notNull(),
-  preferredTimeSlots: text("preferred_time_slots").array().notNull(),
-  formatPreference: text("format_preference").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
+// Input payload from forms
+export const insertInquirySchema = z.object({
+  lastName: z.string().min(1, "Nom requis"),
+  firstName: z.string().min(1, "Prénom requis"),
+  gender: z.string().optional(),
+  email: z.string().email("Email invalide"),
+  phone: z.string().min(6, "Téléphone requis"),
+  city: z.string().optional(),
+  currentClass: z.string().optional(),
+  subject: z.string().min(1, "Matière requise"),
+  supportType: z.string().optional(),
+  mainObjective: z.string().optional(),
+  availableDays: z.array(z.string()).min(1, "Au moins un jour"),
+  preferredTimeSlots: z.array(z.string()).min(1, "Au moins un créneau"),
+  formatPreference: z.string().min(1, "Format requis"),
 });
 
-export const insertInquirySchema = createInsertSchema(inquiries, {
-  availableDays: z.array(z.string()),
-  preferredTimeSlots: z.array(z.string()),
-}).pick({
-  lastName: true,
-  firstName: true,
-  gender: true,
-  email: true,
-  phone: true,
-  city: true,
-  currentClass: true,
-  subject: true,
-  supportType: true,
-  mainObjective: true,
-  availableDays: true,
-  preferredTimeSlots: true,
-  formatPreference: true,
+// Response shape returned by the API
+export const inquiryResponseSchema = insertInquirySchema.extend({
+  id: z.number(),
+  createdAt: z.string(),
 });
 
-export type Inquiry = typeof inquiries.$inferSelect;
 export type InsertInquiry = z.infer<typeof insertInquirySchema>;
+export type Inquiry = z.infer<typeof inquiryResponseSchema>;
+
+export const teacherApplicationSchema = z.object({
+  lastName: z.string().min(1, "Nom requis"),
+  firstName: z.string().min(1, "Prénom requis"),
+  gender: z.string().optional(),
+  email: z.string().email("Email invalide"),
+  phone: z.string().min(6, "Téléphone requis"),
+  onlineComfort: z.string().min(1, "Choix en ligne requis"),
+  equipment: z.string().min(1, "Équipement requis"),
+  subjects: z.array(z.string()).min(1, "Au moins une matière"),
+  levels: z.array(z.string()).min(1, "Au moins un niveau"),
+  availableDays: z.array(z.string()).min(1, "Au moins un jour"),
+});
+
+export type TeacherApplicationInput = z.infer<typeof teacherApplicationSchema>;

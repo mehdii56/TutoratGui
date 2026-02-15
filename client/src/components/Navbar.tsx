@@ -28,7 +28,7 @@ export function Navbar() {
         <div className="flex justify-between h-20 items-center">
           <div className="flex-shrink-0 cursor-pointer" onClick={() => scrollToSection("hero")}>
             <span className="font-display text-2xl font-bold text-foreground">
-              Tutora<span className="text-primary">Gu</span>
+              Tutorat<span className="text-primary">Gui</span>
             </span>
           </div>
 
@@ -47,7 +47,14 @@ export function Navbar() {
               onClick={() => scrollToSection("contact")}
               className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 shadow-lg hover:shadow-primary/25 transition-all"
             >
-              Prendre contact
+              Devenir élève
+            </Button>
+            <Button 
+              onClick={() => scrollToSection("enseignants")}
+              variant="outline"
+              className="rounded-full px-8 border-primary text-primary hover:bg-primary/10 transition-all"
+            >
+              Devenir enseignant
             </Button>
           </div>
 
@@ -86,7 +93,14 @@ export function Navbar() {
                 onClick={() => scrollToSection("contact")}
                 className="w-full bg-primary text-white rounded-full mt-4"
               >
-                Prendre contact
+                Devenir élève
+              </Button>
+              <Button 
+                onClick={() => scrollToSection("enseignants")}
+                variant="outline"
+                className="w-full rounded-full mt-2 border-primary text-primary"
+              >
+                Devenir enseignant
               </Button>
             </div>
           </motion.div>

@@ -4,7 +4,7 @@ pour des plateformes éducatives (EdTech).
 
 OBJECTIF GLOBAL :
 Créer un site web vitrine pour une plateforme de soutien scolaire appelée
-"TutoraGu", destinée aux parents et élèves en Guinée.
+"TutoratGui", destinée aux parents et élèves en Guinée.
 
 Le site doit être TRÈS FORTEMENT inspiré du design et de la structure du site
 soutiensuccess.com, SANS JAMAIS copier leur code, leurs textes ou leurs assets.
@@ -67,7 +67,7 @@ HERO / BIENVENUE (TRÈS IMPORTANT)
 C’est la section la plus importante du site.
 
 CONTENU (NE PAS MODIFIER LE TEXTE) :
-- Titre : "Bienvenue sur TutoraGu"
+- Titre : "Bienvenue sur TutoratGui"
 - Message clair indiquant que le service concerne la Guinée
 - CTA principal : "Demander un tuteur"
 

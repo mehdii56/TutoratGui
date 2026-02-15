@@ -8,17 +8,17 @@
   --font-display: 'Poppins', sans-serif;
   --font-body: 'Inter', sans-serif;
 
-  /* TutoraGu Palette */
+  /* TutoratGui Palette (Blue theme) */
   --background: 36 33% 97%;      /* #fbf7f2 - Warm Off-white */
-  --foreground: 29 40% 12%;      /* #2b1e12 - Deep Dark Brown */
+  --foreground: 210 25% 15%;     /* Deep desaturated blue for text */
   
-  --primary: 38 59% 44%;         /* #b3832f - Gold/Ochre */
+  --primary: 210 100% 60%;       /* #409eff - Main blue */
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 35 45% 43%;       /* #a07a3c - Background Dark variant */
+  --secondary: 210 90% 55%;      /* #2c89e6 - Secondary blue */
   --secondary-foreground: 0 0% 100%;
 
-  --accent: 33 58% 27%;          /* #6f4a1d - Darker Gold/Brown */
+  --accent: 210 65% 42%;         /* #2c6eb8 - Deeper accent blue */
   --accent-foreground: 0 0% 100%;
 
   --muted: 36 33% 92%;           
