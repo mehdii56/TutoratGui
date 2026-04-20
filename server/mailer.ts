@@ -38,8 +38,7 @@ function assertEnv() {
 function buildTransport() {
   assertEnv();
   const port = Number(process.env.SMTP_PORT || 587);
-  const secure = process.env.SMTP_SECURE === "true" || port === 465;
-
+  const secure = process.env.SMTP_SECURE === "true";
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port,
@@ -48,6 +47,9 @@ function buildTransport() {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
     },
+    tls: {
+      rejectUnauthorized: false
+    }
   });
 }
 
