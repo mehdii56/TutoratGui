@@ -81,7 +81,7 @@ function buildHtmlEmail(options: {
 
 export async function sendInquiryEmails(inquiry: Inquiry) {
   const resend = getResend();
-  const from = process.env.SMTP_FROM as string;
+  const from = `TutoratGui <${process.env.SMTP_FROM}>`;
   const admin = process.env.ADMIN_EMAIL as string;
 
   const rows: SummaryRow[] = [
@@ -102,7 +102,7 @@ export async function sendInquiryEmails(inquiry: Inquiry) {
   await resend.emails.send({
     from,
     to: inquiry.email,
-    subject: "Votre demande TutoratGui",
+    subject: "Candidature élève TutoratGui",
     html: buildHtmlEmail({
       title: "Merci pour votre demande !",
       intro: "Nous revenons vers vous sous 24h avec un tuteur adapté.",
@@ -125,7 +125,7 @@ export async function sendInquiryEmails(inquiry: Inquiry) {
 
 export async function sendTeacherApplicationEmails(application: TeacherApplicationInput) {
   const resend = getResend();
-  const from = process.env.SMTP_FROM as string;
+  const from = `TutoratGui <${process.env.SMTP_FROM}>`;
   const admin = process.env.ADMIN_EMAIL as string;
 
   const rows: SummaryRow[] = [
