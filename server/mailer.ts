@@ -1,96 +1,27 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import type { Inquiry } from "@shared/schema";
 import type { TeacherApplicationInput } from "@shared/routes";
-
-const requiredEnv = [
-  "SMTP_HOST",
-  "SMTP_PORT",
-  "SMTP_USER",
-  "SMTP_PASS",
-  "SMTP_FROM",
-  "ADMIN_EMAIL",
-] as const;
 
 const BRAND_PRIMARY = "#409eff";
 const BRAND_DARK = "#0f172a";
 const BRAND_BG = "#f5f7fb";
 const BRAND_LOGO = process.env.BRAND_LOGO_URL || "";
 
+function getResend() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY manquante");
+  return new Resend(apiKey);
+}
+
 function renderBrandMark() {
   if (BRAND_LOGO) {
     return `<img src="${BRAND_LOGO}" alt="TutoratGui" style="height:40px; display:block;" />`;
   }
-
   return `
     <div style="display:inline-block; padding:8px 12px; background:#ffffff; border:1px solid #e6ebf1; border-radius:12px; font-size:26px; font-weight:800; letter-spacing:-0.02em; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;">
       <span style="color:${BRAND_DARK};">Tutorat</span><span style="color:${BRAND_PRIMARY};">Gui</span>
     </div>
   `;
-}
-
-function assertEnv() {
-  const missing = requiredEnv.filter((key) => !process.env[key]);
-  if (missing.length) {
-    throw new Error(`SMTP configuration missing: ${missing.join(", ")}`);
-  }
-}
-
-function buildTransport() {
-  assertEnv();
-  const port = Number(process.env.SMTP_PORT || 587);
-  const secure = process.env.SMTP_SECURE === "true";
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port,
-    secure,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-    tls: {
-      rejectUnauthorized: false
-    }
-  });
-}
-
-let transporter: nodemailer.Transporter | null = null;
-
-function getTransporter() {
-  if (!transporter) {
-    transporter = buildTransport();
-  }
-  return transporter;
-}
-
-function buildInquirySummary(inquiry: Inquiry) {
-  return [
-    `Nom: ${inquiry.lastName} ${inquiry.firstName}`,
-    `Genre: ${inquiry.gender ?? ""}`,
-    `Email: ${inquiry.email}`,
-    `Téléphone: ${inquiry.phone}`,
-    `Ville: ${inquiry.city ?? ""}`,
-    `Niveau: ${inquiry.currentClass ?? ""}`,
-    `Matières: ${inquiry.subject}`,
-    `Type d'accompagnement: ${inquiry.supportType ?? ""}`,
-    `Objectif: ${inquiry.mainObjective ?? ""}`,
-    `Jours: ${inquiry.availableDays.join(", ")}`,
-    `Créneaux: ${inquiry.preferredTimeSlots.join(", ")}`,
-    `Format préféré: ${inquiry.formatPreference}`,
-  ].join("\n");
-}
-
-function buildTeacherSummary(app: TeacherApplicationInput) {
-  return [
-    `Nom: ${app.lastName} ${app.firstName}`,
-    `Genre: ${app.gender ?? ""}`,
-    `Email: ${app.email}`,
-    `Téléphone: ${app.phone}`,
-    `À l'aise en ligne: ${app.onlineComfort}`,
-    `Équipement en ligne: ${app.equipment}`,
-    `Matières: ${app.subjects.join(", ")}`,
-    `Niveaux: ${app.levels.join(", ")}`,
-    `Disponibilités: ${app.availableDays.join(", ")}`,
-  ].join("\n");
 }
 
 type SummaryRow = { label: string; value: string };
@@ -102,7 +33,6 @@ function buildHtmlEmail(options: {
   footer?: string;
 }) {
   const { title, intro, rows, footer } = options;
-
   const tableRows = rows
     .map(
       (row) => `
@@ -112,7 +42,6 @@ function buildHtmlEmail(options: {
         </tr>`
     )
     .join("");
-
   return `
   <div style="margin:0; padding:0; background:${BRAND_BG}; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND_BG}; padding:24px 0;">
@@ -151,10 +80,9 @@ function buildHtmlEmail(options: {
 }
 
 export async function sendInquiryEmails(inquiry: Inquiry) {
-  const summary = buildInquirySummary(inquiry);
+  const resend = getResend();
   const from = process.env.SMTP_FROM as string;
   const admin = process.env.ADMIN_EMAIL as string;
-  const tx = getTransporter();
 
   const rows: SummaryRow[] = [
     { label: "Nom", value: `${inquiry.lastName} ${inquiry.firstName}` },
@@ -171,11 +99,10 @@ export async function sendInquiryEmails(inquiry: Inquiry) {
     { label: "Format préféré", value: inquiry.formatPreference },
   ];
 
-  await tx.sendMail({
+  await resend.emails.send({
     from,
     to: inquiry.email,
     subject: "Votre demande TutoratGui",
-    text: `Merci pour votre demande !\n\nVoici le récapitulatif :\n${summary}\n\nNous revenons vers vous sous 24h.`,
     html: buildHtmlEmail({
       title: "Merci pour votre demande !",
       intro: "Nous revenons vers vous sous 24h avec un tuteur adapté.",
@@ -184,11 +111,10 @@ export async function sendInquiryEmails(inquiry: Inquiry) {
     }),
   });
 
-  await tx.sendMail({
+  await resend.emails.send({
     from,
     to: admin,
     subject: "Nouvelle demande élève",
-    text: summary,
     html: buildHtmlEmail({
       title: "Nouvelle demande élève",
       intro: "Un nouvel élève a rempli le formulaire TutoratGui.",
@@ -198,10 +124,9 @@ export async function sendInquiryEmails(inquiry: Inquiry) {
 }
 
 export async function sendTeacherApplicationEmails(application: TeacherApplicationInput) {
-  const summary = buildTeacherSummary(application);
+  const resend = getResend();
   const from = process.env.SMTP_FROM as string;
   const admin = process.env.ADMIN_EMAIL as string;
-  const tx = getTransporter();
 
   const rows: SummaryRow[] = [
     { label: "Nom", value: `${application.lastName} ${application.firstName}` },
@@ -215,11 +140,10 @@ export async function sendTeacherApplicationEmails(application: TeacherApplicati
     { label: "Disponibilités", value: application.availableDays.join(", ") },
   ];
 
-  await tx.sendMail({
+  await resend.emails.send({
     from,
     to: application.email,
     subject: "Candidature enseignant TutoratGui",
-    text: `Merci pour votre candidature !\n\nRécapitulatif :\n${summary}\n\nNous vous contactons sous 24h.`,
     html: buildHtmlEmail({
       title: "Merci pour votre candidature !",
       intro: "Nous vous contactons sous 24h pour faire connaissance.",
@@ -228,11 +152,10 @@ export async function sendTeacherApplicationEmails(application: TeacherApplicati
     }),
   });
 
-  await tx.sendMail({
+  await resend.emails.send({
     from,
     to: admin,
     subject: "Nouvelle candidature enseignant",
-    text: summary,
     html: buildHtmlEmail({
       title: "Nouvelle candidature enseignant",
       intro: "Un enseignant a rempli le formulaire TutoratGui.",
